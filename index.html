@@ -7,7 +7,7 @@ Want to change site content? Press Ctrl+F and search: NOOB EDIT ZONE
 Then only edit values inside that block.
 
 Useful searches: EDIT NAME / EDIT CONTACT / EDIT COLORS / EDIT FILES /
-EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
+EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT BRANDS
 ==========================================================================
 -->
 <html lang="en" class="h-full scroll-smooth">
@@ -19,7 +19,13 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
     <meta id="og-title" property="og:title" content="Shayer // Motion Designer & Video Editor">
     <meta id="og-description" property="og:description" content="Motion design, video editing, creative direction, product explainers, and short-form work by Shayer.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shayerfolio.github.io/shayerfolio/">
+    <meta property="og:image" content="https://shayerfolio.github.io/shayerfolio/thumb.png">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shayerfolio.github.io/shayerfolio/thumb.png">
+    <meta name="theme-color" content="#06080c">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -132,63 +138,23 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             animation: marquee 30s linear infinite;
         }
 
-        .marquee-container:hover {
+        .marquee-reverse { animation: marquee-rev 34s linear infinite; }
+        @keyframes marquee-rev {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        .marquee-container:hover, .marquee-reverse:hover {
             animation-play-state: paused;
         }
-
-        /* Testimonials Vertical Infinite Scroll Animation with Easing optimization */
-        @keyframes scrollUp {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-50%); }
+        .marquee-mask {
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
         }
 
-        .scroll-col-1 { animation: scrollUp 24s linear infinite; }
-        .scroll-col-2 { animation: scrollUp 18s linear infinite; }
-        .scroll-col-3 { animation: scrollUp 28s linear infinite; }
-
-        .scroll-col-1, .scroll-col-2, .scroll-col-3 {
-            will-change: transform;
-            transform: translate3d(0, 0, 0);
-            backface-visibility: hidden;
-            perspective: 1000px;
-        }
-
-        /* Pause scrolling on hover of container */
-        .testimonials-container:hover .scroll-col-1,
-        .testimonials-container:hover .scroll-col-2,
-        .testimonials-container:hover .scroll-col-3 {
-            animation-play-state: paused;
-        }
-
-        /* Dim unhovered cards when testimonials grid is hovered */
-        .testimonials-container:hover .testimonial-card:not(:hover) {
-            opacity: 0.15;
-            filter: blur(4px) grayscale(0.4);
-            transform: scale(0.96);
-        }
-
-        /* Highlight the hovered testimonial card */
-        .testimonial-card {
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity, filter;
-            backface-visibility: hidden;
-        }
-
-        .testimonial-card:hover {
-            transform: scale(1.05) !important;
-            opacity: 1 !important;
-            filter: none !important;
-            box-shadow: 0 20px 50px rgba(var(--accent-primary-rgb), 0.25);
-            background: rgba(18, 24, 38, 0.95);
-            border-color: rgba(var(--accent-primary-rgb), 0.3);
-            z-index: 30;
-        }
-
-        /* Targeted Bolding for Rapid Skimming */
-        .testimonial-card p strong {
-            color: #ffffff;
-            font-weight: 600;
-        }
+        /* Video tiles: thumbnail shows instantly, live video fades in on top */
+        .video-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .video-live { opacity:0; transition: opacity .6s ease; }
+        .video-live.is-ready { opacity:1; }
 
         /* Customized minimal scrollbar */
         ::-webkit-scrollbar { width: 5px; }
@@ -214,7 +180,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
         }
     </style>
 </head>
-<body class="text-[#f1f5f9] font-sans relative overflow-x-hidden min-h-screen select-none">
+<body class="text-[#f1f5f9] font-sans relative overflow-x-hidden min-h-screen">
 
     <!-- Interactive Canvas Physics Simulation Backdrop -->
     <canvas id="constellation-canvas" class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none opacity-45"></canvas>
@@ -269,8 +235,8 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
                         
                         <div class="w-full aspect-video premium-card p-2 rounded-[24px] cursor-none z-20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] group relative" onclick="openLightbox(activeIntroVideo, false)">
                             <div class="relative w-full h-full rounded-[14px] overflow-hidden bg-slate-900 border border-white/5 flex items-center justify-center">
-                                <img id="intro-video-preview" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80" 
-                                     alt="Intro Preview" 
+                                <img id="intro-video-preview" src="thumb.png" loading="eager" 
+                                     alt="Play Shayer intro video" 
                                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" />
                                 
                                 <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex flex-col items-center justify-center space-y-2 z-10">
@@ -366,30 +332,14 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
                 </div>
             </section>
 
-            <!-- SECTION: TESTIMONIALS -->
-            <section class="space-y-8" id="testimonials-section">
+            <!-- SECTION: CLIENTS -->
+            <section class="space-y-8 overflow-hidden relative" id="clients-section">
                 <div class="flex flex-col border-b border-white/5 pb-6">
-                    <h2 id="testimonials-heading" class="text-3xl sm:text-4xl font-light text-[var(--accent-primary)] mt-1 drop-shadow-[0_0_20px_rgba(var(--accent-primary-rgb),0.15)] max-w-2xl leading-tight">What Project Managers, CSMs, and Team Leads say about me</h2>
+                    <h2 id="clients-heading" class="text-3xl sm:text-4xl font-light text-[var(--accent-primary)] mt-1 drop-shadow-[0_0_20px_rgba(var(--accent-primary-rgb),0.15)]">Clients I've worked with</h2>
                 </div>
-
-                <div class="testimonials-container relative overflow-hidden h-[480px] px-8 sm:px-12 py-6 rounded-3xl bg-[#090b10]/40">
-                    <div class="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#06080c] via-[#06080c]/50 to-transparent z-20 pointer-events-none"></div>
-                    <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#06080c] via-[#06080c]/50 to-transparent z-20 pointer-events-none"></div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-full relative z-10 overflow-visible">
-                        <div class="h-full overflow-visible flex flex-col"><div id="scroll-track-1" class="scroll-col-1 flex flex-col gap-4"></div></div>
-                        <div class="h-full overflow-visible hidden md:flex flex-col"><div id="scroll-track-2" class="scroll-col-2 flex flex-col gap-4"></div></div>
-                        <div class="h-full overflow-visible hidden lg:flex flex-col"><div id="scroll-track-3" class="scroll-col-3 flex flex-col gap-4"></div></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION: COLLABORATIVE BRANDS MONOGRAM CAROUSEL -->
-            <section class="space-y-4 pt-4 overflow-hidden relative">
-                <div class="border-t border-white/5 pt-12">
-                    <div class="relative w-full overflow-hidden py-6 bg-white/[0.01] border-y border-white/[0.03]">
-                        <div id="brands-marquee" class="marquee-container whitespace-nowrap"></div>
-                    </div>
+                <div class="marquee-mask relative w-full overflow-hidden py-6 space-y-6 bg-white/[0.01] border-y border-white/[0.03]">
+                    <div id="brands-marquee" class="marquee-container whitespace-nowrap"></div>
+                    <div id="brands-marquee-2" class="marquee-reverse flex w-max whitespace-nowrap"></div>
                 </div>
             </section>
 
@@ -407,7 +357,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
                         </p>
                         
                         <div class="space-y-4">
-                            <a id="contact-email-link" href="#" class="group flex items-center space-x-4 p-4 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-[var(--accent-primary)]/40 transition-all font-mono text-xs select-none relative z-30 cursor-none">
+                            <a id="contact-email-link" href="#" class="group flex items-center space-x-4 p-4 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-[var(--accent-primary)]/40 transition-all font-mono text-xs relative z-30 cursor-none">
                                 <div class="w-12 h-12 rounded-full bg-white/[0.02] flex items-center justify-center text-slate-400 group-hover:text-[var(--accent-primary)] transition-colors">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -516,7 +466,6 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
               EDIT TEXT
               EDIT LONG VIDEOS
               EDIT SHORTS
-              EDIT TESTIMONIALS
               EDIT BRANDS
 
            You can paste either a full YouTube URL OR an 11-character video ID.
@@ -547,13 +496,13 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             // EDIT TEXT
             heroHeading: "Hi, I am Shayer.",
             heroBio: "A motion designer and video editor based in Dhaka, Bangladesh, with 4+ years of experience creating video content that helps B2B brands communicate clearly and look world-class doing it.",
-            testimonialsHeading: "What Project Managers, CSMs, and Team Leads say about me",
+            clientsHeading: "Clients I've worked with",
             contactHeading: "Get in Touch",
             contactCopy: "If you're seeking customized video setups, interactive media integrations, or looking to discuss creative direction for an upcoming product launch:",
             whatsappMessage: "Hi Shayer, I saw your video production portfolio and I would love to connect about a project!",
             emailGreeting: "Hi Shayer,",
             emailSubjectPrefix: "Video Project Inquiry from ",
-            footerText: "© 2026 SHAYER // CREATIVE MOTION ARCHIVE",
+            footerText: "SHAYER // CREATIVE MOTION ARCHIVE",
 
             // EDIT SEO
             pageTitle: "Shayer // Motion Designer & Video Editor",
@@ -581,56 +530,17 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             { youtube: "https://youtube.com/shorts/fDrWci6pDQw?feature=share", title: "Legacy Biome" }
         ];
 
-        // EDIT TESTIMONIALS
-        // <strong>word</strong> makes part of a quote bold.
-        const EDIT_TESTIMONIALS = [
-            {
-                quote: "Shayer's <strong>speed is unmatched</strong>. He turned around a complex 3D commercial in 48 hours without compromising on the high-fidelity motion elements. Absolute professional.",
-                author: "Sarah Jenkins",
-                role: "Senior Project Manager // Aether",
-                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
-            },
-            {
-                quote: "Working with Shayer on our product rollout was <strong>completely seamless</strong>. He understands motion deeply and translates tricky feedback into polished assets.",
-                author: "David Chen",
-                role: "Lead CSM // Monolith",
-                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
-            },
-            {
-                quote: "He doesn't just edit; <strong>he directs</strong>. Shayer took our raw footage and arranged a compelling, high-tempo visual masterpiece that boosted our retention.",
-                author: "Amara Okafor",
-                role: "Team Lead // Virtue",
-                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-            },
-            {
-                quote: "Shayer is our <strong>go-to editor</strong> for high-stakes pitches. His motion design is sharp and has that premium modern aesthetic that our team appreciates.",
-                author: "Liam Carter",
-                role: "Executive Producer // Kinetic",
-                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
-            },
-            {
-                quote: "<strong>Feedback loops skyrocketed</strong> once Shayer joined our production team. His communication is fast, clear, and turnaround times are remarkable.",
-                author: "Elena Rostova",
-                role: "CSM Director // Phantom",
-                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80"
-            },
-            {
-                quote: "Shayer brings a rare blend of <strong>technical animation awareness</strong> and pure storytelling instinct. The reels he cut for our team perform exceptionally well.",
-                author: "Marcus Vance",
-                role: "Product Lead // Eight Co",
-                avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
-            }
-        ];
-
         // EDIT BRANDS
+        // Real clients only. Add/remove names freely. Two rows scroll in opposite directions.
         const EDIT_BRANDS = [
-            "AETHER",
-            "MONOLITH",
-            "VIRTUE",
-            "KINETIC",
-            "NEURAL_STUDIOS",
-            "EIGHT_CO",
-            "PHANTOM"
+            "GET LEVRG",
+            "HUBSYNC",
+            "APIPHANI",
+            "SOUND NEST",
+            "NAZMC",
+            "LEGACY BIOME",
+            "GUIDELINE",
+            "AESTHERA"
         ];
 
         /* ========================== END NOOB EDIT ZONE ==========================
@@ -641,7 +551,6 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
         const SITE_CONFIG = EDIT_SITE;
         const DEFAULT_LONG_VIDS = EDIT_LONG_VIDEOS;
         const DEFAULT_SHORT_VIDS = EDIT_SHORT_VIDEOS;
-        const TESTIMONIALS_DATA = EDIT_TESTIMONIALS;
 
         let activeLongVideos = [...DEFAULT_LONG_VIDS];
         let activeShortVideos = [...DEFAULT_SHORT_VIDS];
@@ -727,8 +636,8 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             document.getElementById("contact-email-link").href = `mailto:${SITE_CONFIG.email}`;
             document.getElementById("contact-email-text").textContent = SITE_CONFIG.email;
             document.getElementById("fab-email-button").href = `mailto:${SITE_CONFIG.email}`;
-            document.getElementById("testimonials-heading").textContent = SITE_CONFIG.testimonialsHeading;
-            document.getElementById("footer-text").textContent = SITE_CONFIG.footerText;
+            document.getElementById("clients-heading").textContent = SITE_CONFIG.clientsHeading;
+            document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} ${SITE_CONFIG.footerText}`;
 
             // Browser title + metadata
             document.getElementById("page-title").textContent = SITE_CONFIG.pageTitle;
@@ -759,7 +668,6 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             if (isFabOpen) {
                 optionsPanel.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
                 triggerIcon.classList.add("rotate-90");
-                showToast("Connection channels opened", "info");
             } else {
                 optionsPanel.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
                 triggerIcon.classList.remove("rotate-90");
@@ -800,7 +708,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
                 return;
             }
 
-            const finalUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0`;
+            const finalUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0`;
 
             if (isVertical) {
                 content.className = "w-full max-w-[340px] sm:max-w-[380px] aspect-[9/16] transition-transform duration-300 transform scale-95 mx-auto bg-black rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative cursor-none";
@@ -813,13 +721,14 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             `;
 
             lightbox.classList.remove("hidden");
+            lightboxOpen = true;
+            pauseAllGridVideos();
             setTimeout(() => {
                 lightbox.classList.remove("opacity-0");
                 content.classList.remove("scale-95");
                 content.classList.add("scale-100");
             }, 50);
 
-            showToast("Expanding video stage", "info");
         }
 
         function closeLightbox() {
@@ -833,158 +742,165 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             setTimeout(() => {
                 lightbox.classList.add("hidden");
                 content.innerHTML = "";
+                lightboxOpen = false;
+                resumeVisibleGridVideos();
             }, 300);
         }
 
-        // Render Horizontal Long Videos
+        /* ======================================================================
+           AUTOPLAY GRID (optimized, still overwhelming)
+           - YouTube thumbnail shows instantly, so the wall is full from frame one
+           - Live players mount in a quick stagger instead of all at once
+           - Players below the fold mount just before you scroll to them
+           - Off-screen players pause, on-screen players play (saves CPU/battery)
+           - Everything pauses when the tab is hidden or the lightbox is open
+           ====================================================================== */
+        const gridPlayers = [];   // { iframe, visible }
+        let lightboxOpen = false;
+        let mountQueue = [];
+        let mounting = false;
+
+        function ytCommand(iframe, func) {
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+        }
+        function pauseAllGridVideos() { gridPlayers.forEach(p => ytCommand(p.iframe, "pauseVideo")); }
+        function resumeVisibleGridVideos() {
+            if (lightboxOpen || document.hidden) return;
+            gridPlayers.forEach(p => { if (p.visible) ytCommand(p.iframe, "playVideo"); });
+        }
+
+        function processMountQueue() {
+            if (mounting) return;
+            const next = mountQueue.shift();
+            if (!next) return;
+            mounting = true;
+            next();
+            setTimeout(() => { mounting = false; processMountQueue(); }, 180);
+        }
+
+        function buildVideoTile(vid, index, isVertical) {
+            const videoId = getYouTubeId(vid.youtube || vid.id);
+            if (!videoId) return null;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "flex flex-col space-y-3";
+
+            const cell = document.createElement("div");
+            cell.className = `grid-item-target relative overflow-hidden bg-[#0d1017] border border-white/10 rounded-[20px] ${isVertical ? "aspect-[9/16]" : "aspect-video"} cursor-none`;
+
+            const poster = document.createElement("img");
+            poster.className = "video-poster";
+            poster.alt = "";
+            poster.decoding = "async";
+            poster.src = `https://i.ytimg.com/vi/${videoId}/${isVertical ? "hq720" : "maxresdefault"}.jpg`;
+            poster.onerror = () => { poster.onerror = null; poster.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`; };
+            cell.appendChild(poster);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "absolute inset-0 z-10 hover:bg-black/10 transition-colors";
+            btn.setAttribute("aria-label", `Play ${vid.title}`);
+            btn.onclick = () => openLightbox(videoId, isVertical);
+            cell.appendChild(btn);
+
+            const player = { iframe: null, visible: false, mounted: false };
+            const mount = () => {
+                if (player.mounted) return;
+                player.mounted = true;
+                const iframe = document.createElement("iframe");
+                iframe.className = "video-live absolute inset-0 w-full h-full scale-[1.02] pointer-events-none";
+                iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+                iframe.title = vid.title;
+                iframe.setAttribute("frameborder", "0");
+                iframe.allow = "autoplay; encrypted-media";
+                iframe.tabIndex = -1;
+                // Fade in shortly after load so the YouTube spinner never shows
+                iframe.addEventListener("load", () => setTimeout(() => {
+                    iframe.classList.add("is-ready");
+                    if (!player.visible || lightboxOpen) ytCommand(iframe, "pauseVideo");
+                }, 900));
+                cell.insertBefore(iframe, btn);
+                player.iframe = iframe;
+            };
+            gridPlayers.push(player);
+
+            // Mount ~1 screen before it's visible; play/pause by visibility
+            const mountObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { mountQueue.push(mount); processMountQueue(); mountObserver.disconnect(); }
+                });
+            }, { rootMargin: "100% 0px" });
+            mountObserver.observe(cell);
+
+            const playObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    player.visible = e.isIntersecting;
+                    if (!player.iframe || lightboxOpen || document.hidden) return;
+                    ytCommand(player.iframe, player.visible ? "playVideo" : "pauseVideo");
+                });
+            }, { threshold: 0.15 });
+            playObserver.observe(cell);
+
+            const meta = document.createElement("div");
+            meta.className = isVertical ? "px-2 text-center" : "px-2";
+            const h3 = document.createElement("h3");
+            h3.className = `font-sans ${isVertical ? "text-xs" : "text-sm"} font-semibold text-white tracking-wide truncate opacity-90`;
+            h3.textContent = vid.title;
+            meta.appendChild(h3);
+
+            wrapper.appendChild(cell);
+            wrapper.appendChild(meta);
+            return wrapper;
+        }
+
         function renderLongVideos() {
             const container = document.getElementById("long-videos-container");
             if (!container) return;
             container.innerHTML = "";
-
-            activeLongVideos.forEach((vid, index) => {
-                const wrapper = document.createElement("div");
-                wrapper.className = "flex flex-col space-y-3";
-
-                const cell = document.createElement("div");
-                cell.className = "grid-item-target relative overflow-hidden bg-[#0d1017] border border-white/10 rounded-[20px] aspect-video cursor-none";
-                
-                const videoValue = vid.youtube || vid.id;
-                const videoId = getYouTubeId(videoValue);
-                if (!videoId) return;
-                const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&enablejsapi=1`;
-
-                cell.innerHTML = `
-                    <iframe 
-                        class="absolute inset-0 w-full h-full object-cover scale-[1.02] pointer-events-none" 
-                        src="${embedUrl}" 
-                        title="Long play ${index + 1}" 
-                        frameborder="0" 
-                        allow="autoplay; encrypted-media" 
-                        allowfullscreen>
-                    </iframe>
-                    <button type="button" aria-label="Play ${vid.title}" onclick="openLightbox('${videoId}', false)" class="absolute inset-0 z-10 hover:bg-black/10 transition-colors"></button>
-                `;
-
-                const meta = document.createElement("div");
-                meta.className = "px-2";
-                meta.innerHTML = `<h3 class="font-sans text-sm font-semibold text-white tracking-wide truncate opacity-90">${vid.title}</h3>`;
-
-                wrapper.appendChild(cell);
-                wrapper.appendChild(meta);
-                container.appendChild(wrapper);
-            });
+            activeLongVideos.forEach((vid, i) => { const t = buildVideoTile(vid, i, false); if (t) container.appendChild(t); });
         }
 
-        // Render Vertical Reels / Shorts
         function renderShortVideos() {
             const container = document.getElementById("shorts-container");
             if (!container) return;
             container.innerHTML = "";
-
-            activeShortVideos.forEach((vid, index) => {
-                const wrapper = document.createElement("div");
-                wrapper.className = "flex flex-col space-y-3";
-
-                const cell = document.createElement("div");
-                cell.className = "grid-item-target relative overflow-hidden bg-[#0d1017] border border-white/10 rounded-[20px] aspect-[9/16] cursor-none";
-
-                const videoValue = vid.youtube || vid.id;
-                const videoId = getYouTubeId(videoValue);
-                if (!videoId) return;
-                const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&enablejsapi=1`;
-
-                cell.innerHTML = `
-                    <iframe 
-                        class="absolute inset-0 w-full h-full object-cover scale-[1.02] pointer-events-none" 
-                        src="${embedUrl}" 
-                        title="Short play ${index + 1}" 
-                        frameborder="0" 
-                        allow="autoplay; encrypted-media" 
-                        allowfullscreen>
-                    </iframe>
-                    <button type="button" aria-label="Play ${vid.title}" onclick="openLightbox('${videoId}', true)" class="absolute inset-0 z-10 hover:bg-black/10 transition-colors"></button>
-                `;
-
-                const meta = document.createElement("div");
-                meta.className = "px-2 text-center";
-                meta.innerHTML = `<h3 class="font-sans text-xs font-semibold text-white tracking-wide truncate opacity-90">${vid.title}</h3>`;
-
-                wrapper.appendChild(cell);
-                wrapper.appendChild(meta);
-                container.appendChild(wrapper);
-            });
+            activeShortVideos.forEach((vid, i) => { const t = buildVideoTile(vid, i, true); if (t) container.appendChild(t); });
         }
 
-        // Render the brand marquee from EDIT BRANDS.
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) pauseAllGridVideos(); else resumeVisibleGridVideos();
+        });
+
+        // Render the client marquee from EDIT BRANDS (two rows, opposite directions).
         function renderBrands() {
-            const marquee = document.getElementById("brands-marquee");
-            if (!marquee) return;
+            const rows = [
+                { el: document.getElementById("brands-marquee"), list: EDIT_BRANDS },
+                { el: document.getElementById("brands-marquee-2"), list: [...EDIT_BRANDS].reverse() }
+            ];
 
-            const makeBlock = () => {
+            const makeBlock = (list) => {
                 const block = document.createElement("div");
-                block.className = "inline-flex items-center space-x-12";
-
-                EDIT_BRANDS.forEach((brand) => {
+                block.className = "inline-flex items-center space-x-12 pr-12";
+                list.forEach((brand) => {
                     const name = document.createElement("span");
-                    name.className = "font-mono text-xl sm:text-2xl font-bold tracking-[0.3em] text-slate-600 hover:text-[var(--accent-primary)] transition-colors cursor-none px-6";
+                    name.className = "font-mono text-xl sm:text-2xl font-bold tracking-[0.3em] text-slate-500 hover:text-[var(--accent-primary)] transition-colors cursor-none px-6";
                     name.textContent = brand;
-
                     const dot = document.createElement("span");
-                    dot.className = "w-1.5 h-1.5 rounded-full bg-slate-800";
-
+                    dot.className = "w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] opacity-40";
                     block.appendChild(name);
                     block.appendChild(dot);
                 });
                 return block;
             };
 
-            marquee.innerHTML = "";
-            marquee.appendChild(makeBlock());
-            marquee.appendChild(makeBlock());
-        }
-
-        // Render Testimonials Dynamically
-        function renderTestimonials() {
-            const track1 = document.getElementById("scroll-track-1");
-            const track2 = document.getElementById("scroll-track-2");
-            const track3 = document.getElementById("scroll-track-3");
-
-            if (!track1 || !track2 || !track3) return;
-
-            // Generate identical duplicates for glitch-free loop stability using hardcoded dataset
-            const col1Data = [TESTIMONIALS_DATA[0], TESTIMONIALS_DATA[1], TESTIMONIALS_DATA[0], TESTIMONIALS_DATA[1]];
-            const col2Data = [TESTIMONIALS_DATA[2], TESTIMONIALS_DATA[3], TESTIMONIALS_DATA[2], TESTIMONIALS_DATA[3]];
-            const col3Data = [TESTIMONIALS_DATA[4], TESTIMONIALS_DATA[5], TESTIMONIALS_DATA[4], TESTIMONIALS_DATA[5]];
-
-            const renderTrack = (trackElement, dataset) => {
-                trackElement.innerHTML = dataset.map((item, index) => {
-                    if (!item) return '';
-                    return `
-                        <div class="testimonial-card relative p-6 rounded-[28px] bg-slate-900/50 border border-white/5 flex flex-col justify-between space-y-4 h-[220px] shrink-0 group overflow-visible">
-                            <div class="flex justify-between items-start relative z-10">
-                                <div class="w-8 h-8 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-[var(--accent-primary)] shadow-[0_0_10px_rgba(var(--accent-primary-rgb),0.15)]">
-                                    <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-4.765 2.627-4.765 5.986h5.77v9.864h-11v0zm-12 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-4.77 2.627-4.77 5.986h5.774v9.864h-11v0z"/></svg>
-                                </div>
-                            </div>
-                            <p class="text-slate-300 text-xs font-light italic leading-relaxed relative z-10 line-clamp-4">
-                                ${item.quote}
-                            </p>
-                            <div class="flex items-center space-x-3 relative z-10">
-                                <img src="${item.avatar}" alt="${item.author}" class="w-8 h-8 rounded-full border border-white/10 object-cover" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80'" />
-                                <div>
-                                    <h4 class="font-mono text-xs font-bold text-white">${item.author}</h4>
-                                    <p class="font-mono text-[9px] text-[var(--accent-primary)] tracking-wider uppercase">${item.role}</p>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            };
-
-            renderTrack(track1, col1Data);
-            renderTrack(track2, col2Data);
-            renderTrack(track3, col3Data);
+            rows.forEach(({ el, list }) => {
+                if (!el) return;
+                el.innerHTML = "";
+                el.appendChild(makeBlock(list));
+                el.appendChild(makeBlock(list));
+                el.setAttribute("aria-label", "Clients: " + EDIT_BRANDS.join(", "));
+            });
         }
 
         // Handle Direct Contact Message Submission
@@ -1007,9 +923,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
 
         // Open/download the configured CV PDF URL directly
         function downloadResume() {
-            showToast("Opening career dossier PDF...", "info");
-
-            setTimeout(() => {
+            {
                 const link = document.createElement("a");
                 link.href = activeCvUrl;
                 link.target = "_blank";
@@ -1022,8 +936,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
-                showToast("Dossier accessed successfully", "success");
-            }, 1200);
+            }
         }
 
         // Subtle Ambient Star Particle Background - Interacts with Custom Play Cursor
@@ -1195,6 +1108,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
         }
 
         function animate() {
+            if (document.hidden) { requestAnimationFrame(animate); return; }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => p.update());
             connectParticles();
@@ -1252,11 +1166,9 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT TESTIMONIALS / EDIT BRANDS
             initializeSiteConfig();
             renderLongVideos();
             renderShortVideos();
-            renderTestimonials();
             renderBrands();
             resizeCanvas();
             requestAnimationFrame(animate);
-            showToast("System ready", "success");
         };
     </script>
 </body>
