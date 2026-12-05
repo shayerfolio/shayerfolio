@@ -20,30 +20,19 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT BRANDS
     <meta id="og-description" property="og:description" content="Motion design, video editing, creative direction, product explainers, and short-form work by Shayer.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shayerfolio.github.io/shayerfolio/">
-    <meta property="og:image" content="https://shayerfolio.github.io/shayerfolio/thumb.png">
+    <meta property="og:image" content="https://shayerfolio.github.io/shayerfolio/thumb.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shayerfolio.github.io/shayerfolio/thumb.png">
+    <meta name="twitter:image" content="https://shayerfolio.github.io/shayerfolio/thumb.jpg">
     <meta name="theme-color" content="#06080c">
     <link rel="preconnect" href="https://www.youtube-nocookie.com">
     <link rel="preconnect" href="https://i.ytimg.com">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS (prebuilt, see tailwind.config.cjs) -->
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@200;300;400;500;700&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
-
     <style>
         :root {
             --accent-primary: #CCFF00;
@@ -235,7 +224,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT BRANDS
                         
                         <div class="w-full aspect-video premium-card p-2 rounded-[24px] cursor-none z-20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] group relative" onclick="openLightbox(activeIntroVideo, false)">
                             <div class="relative w-full h-full rounded-[14px] overflow-hidden bg-slate-900 border border-white/5 flex items-center justify-center">
-                                <img id="intro-video-preview" src="thumb.png" loading="eager" 
+                                <img id="intro-video-preview" src="thumb.jpg" loading="eager" 
                                      alt="Play Shayer intro video" 
                                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" />
                                 
@@ -267,7 +256,7 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT BRANDS
                     <!-- Main Portrait Card -->
                     <div class="premium-card p-3 rounded-[32px] w-full max-w-[280px] sm:max-w-[320px] aspect-[4/5] relative z-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                         <div class="relative w-full h-full rounded-[20px] overflow-hidden bg-slate-900 border border-white/5">
-                            <img id="profile-photo" src="DP.jpg" 
+                            <img id="profile-photo" src="DP.webp" 
                                  alt="Shayer" 
                                  class="w-full h-full object-cover"
                                  onerror="this.classList.add('hidden'); document.getElementById('portrait-placeholder-svg').classList.remove('hidden');" />
@@ -488,10 +477,10 @@ EDIT TEXT / EDIT LONG VIDEOS / EDIT SHORTS / EDIT BRANDS
             themeColor: "#CCFF00",
 
             // EDIT FILES
-            profilePhoto: "DP.jpg",
+            profilePhoto: "DP.webp",
             cvUrl: "resume.pdf",
             introVideo: "https://youtu.be/XMnWsOIQS5c",
-            introPreview: "thumb.png",
+            introPreview: "thumb.jpg",
 
             // EDIT TEXT
             heroHeading: "Hi, I am Shayer.",
