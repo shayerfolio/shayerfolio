@@ -519,7 +519,7 @@ window.copyEmail=async function(){
 };
 window.downloadResume=function(){
   const a=document.createElement("a"); a.href=S.cvUrl; a.target="_blank"; a.rel="noopener";
-  if(!/^(https?:)?\/\//.test(S.cvUrl)) a.setAttribute("download",S.cvUrl.split("/").pop()||"resume.pdf");
+  if(!/^(https?:)?\/\//.test(S.cvUrl)) a.setAttribute("download","Shayer_Ahamed_Resume.pdf");
   document.body.appendChild(a); a.click(); a.remove();
 };
 window.toggleFabMenu=function(){ const f=$("fab"); const o=f.classList.toggle("open"); $("fab-trigger").setAttribute("aria-expanded",o); };
